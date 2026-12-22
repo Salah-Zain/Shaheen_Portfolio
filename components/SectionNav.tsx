@@ -16,17 +16,22 @@ export default function SectionNav() {
       const current = targets.filter(el => el.getBoundingClientRect().top <= innerHeight * .4);
       setActive(atEnd ? 'connect' : current.at(-1)?.id ?? 'top');
     };
-    const observer = new IntersectionObserver(sync, {
-      rootMargin: '0px 0px -60% 0px',
-    });
-    targets.forEach(el => observer.observe(el));
-    sync();
+    let observer: IntersectionObserver;
+    const observe = () => {
+      observer?.disconnect();
+      observer = new IntersectionObserver(sync, {
+        rootMargin: `0px 0px -${window.innerHeight * .6}px 0px`,
+      });
+      targets.forEach(el => observer.observe(el));
+      sync();
+    };
+    observe();
     window.addEventListener('scrollend', sync);
-    window.addEventListener('resize', sync);
+    window.addEventListener('resize', observe);
     return () => {
       observer.disconnect();
       window.removeEventListener('scrollend', sync);
-      window.removeEventListener('resize', sync);
+      window.removeEventListener('resize', observe);
     };
   }, []);
 

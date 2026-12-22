@@ -12,7 +12,7 @@ export default function Gallery({ people = false }: { people?: boolean }) {
   const current = items[index];
 
   return <section className="section wrap" id={people ? 'well-wishers' : 'gallery'}>
-    <div className="label">{people ? '05 / Well Wishers' : '06 / Gallery'}</div>
+    <div className="label">{people ? '01 / Well Wishers' : '06 / Gallery'}</div>
     <h2>{people ? <>Well <em>Wishers.</em></> : <>Selected <em>moments.</em></>}</h2>
     <div className="grid">{items.map((item, i) =>
       <button key={item.photo} aria-haspopup="dialog" onClick={() => {

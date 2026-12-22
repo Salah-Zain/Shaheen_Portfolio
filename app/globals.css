@@ -264,7 +264,17 @@ article:is(:hover,:focus-within) h3 {transform:translateX(6px)}
   .venture-art,.grid .print,section h2 {animation:unveil linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
   @keyframes unveil {from{clip-path:inset(0 0 88% 0);transform:translateY(24px)}to{clip-path:inset(-8%);transform:none}}
   header {view-timeline-name:--opening}
-  .founder-portrait {animation:recede linear both;animation-timeline:--opening;animation-range:exit 0% exit 80%}
+  .founder-portrait {animation:recede ease-in-out both;animation-timeline:--opening;animation-range:exit 0% exit 80%}
+  #well-wishers :is(h2,.grid button) {
+    animation:fade-in-from-black ease-out both;
+    animation-timeline:view();
+    animation-range:entry 0% entry 70%;
+  }
+  #well-wishers .grid .print {animation:none}
+  @keyframes fade-in-from-black {
+    from {opacity:0;transform:translateY(16px)}
+    to {opacity:1;transform:none}
+  }
   @keyframes recede {to{opacity:0;transform:translate(-50%,14%) scale(.94)}}
 }
 @media(max-width:1100px){

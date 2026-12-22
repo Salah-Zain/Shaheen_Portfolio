@@ -14,11 +14,12 @@ import Credits from '@/components/Credits';
 
 export default function Page() {
   return <>
-    <a className="skip" href="#story">Skip introduction</a>
+    <a className="skip" href="#well-wishers">Skip introduction</a>
     <Experience />
     <SectionNav />
     <main>
       <Hero />
+      <Gallery people />
       <Story />
       <Roles />
       <Ventures />
@@ -26,7 +27,6 @@ export default function Page() {
       <Journey />
 
       <Credits />
-      <Gallery people />
       <Quotes />
       <Gallery />
       <Connect />

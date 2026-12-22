@@ -56,7 +56,7 @@ export default function Numbers() {
   return (
     <section className="section" id="proof">
       <div className="wrap">
-        <div className="label">03 &nbsp; / &nbsp; Impact</div>
+        <div className="label">04 &nbsp; / &nbsp; Impact</div>
         <h2 className="sr">Reach in numbers.</h2>
         <div className="nums" ref={ref}>
           {numbers.map(({ value, suffix, label }) => (

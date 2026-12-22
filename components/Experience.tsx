@@ -12,13 +12,21 @@ export default function Experience() {
     const layer = field.current!;
     const story = document.getElementById('story')!;
     const ventures = document.getElementById('ventures')!;
-    let start = 0, end = 0, height = 0, pending = 0, last = -1;
-    const update = () => {
+    let start = 0, end = 0, height = 0, pending = 0;
+    let last = -1, previousTime = 0;
+    const update = (time: number) => {
       pending = 0;
       const middle = scrollY + height * .55;
       const distance = Math.min(middle - start, end - middle);
-      const amount = enabled ? Math.min(1, Math.max(0, distance / (height * .52) + .5)) : Number(distance > 0);
-      if (last === amount) return;
+      // Ease into both ends of the fade and smooth wheel steps without delaying the scroll.
+      const progress = Math.min(1, Math.max(0, distance / (height * .8) + .5));
+      const target = progress * progress * (3 - 2 * progress);
+      if (last === target) return;
+      const dt = Math.min(32, time - previousTime);
+      previousTime = time;
+      const smooth = enabled && last >= 0 && Math.abs(target - last) > .002;
+      const amount = smooth ? target + (last - target) * Math.exp(-dt / 85) : target;
+      if (smooth) schedule();
       last = amount;
       layer.style.opacity = String(amount);
       root.classList.toggle('day', amount >= .45);
@@ -33,6 +41,7 @@ export default function Experience() {
     };
     const resize = new ResizeObserver(measure);
     resize.observe(document.body);
+    resize.observe(document.getElementById('well-wishers')!);
     resize.observe(story);
     resize.observe(document.getElementById('me')!);
     measure();

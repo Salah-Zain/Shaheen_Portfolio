@@ -84,12 +84,14 @@ export default function Portrait() {
       const frame = (now: number) => {
         raf = 0;
         const intro = playIntro ? Math.min(1, Math.max(0, (now-start)/1450)) : 1;
-        const exit = Math.min(1, Math.max(0, scrollY / distance));
+        const progress = enabled ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
+        const exit = progress * progress * (3 - 2 * progress);
         const t = Math.min(intro, 1-exit);
         if (intro < 1) schedule();
         if (t === last) return;
         last = t;
-        const blend = t === 1 ? 1 : Math.max(0, (t-.54)/.46);
+        const fade = Math.max(0, (t-.46)/.54);
+        const blend = fade * fade * (3 - 2 * fade);
         image.style.opacity = String(blend);
         canvas.style.opacity = String((1-blend)*Math.min(1,t*4));
         if (t === 1 || t === 0) return;
@@ -115,7 +117,7 @@ export default function Portrait() {
       window.addEventListener('resize', measure, { signal });
       measure();
     };
-    image.decode().then(reveal).catch(()=>{image.style.opacity='';});
+    if (enabled) image.decode().then(reveal).catch(()=>{image.style.opacity='';});
     return ()=>{disposed=true;listeners.abort();finish();};
   },[enabled]);
 

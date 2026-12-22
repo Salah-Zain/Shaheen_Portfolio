@@ -1,5 +1,5 @@
 export const sections = [
-  ['top','Home'], ['story','About'], ['ventures','Ventures'], ['proof','Impact'],
-  ['journey','Journey'], ['well-wishers','Well Wishers'], ['gallery','Gallery'], ['connect','Contact']
+  ['top','Home'], ['well-wishers','Well Wishers'], ['story','About'], ['ventures','Ventures'],
+  ['proof','Impact'], ['journey','Journey'], ['gallery','Gallery'], ['connect','Contact']
 ] as const;
 

@@ -15,7 +15,7 @@ function Mark({ icon }: { icon: string }) {
 
 export default function Ventures() {
   return <section id="ventures" className="panel"><div className="wrap section">
-    <div className="label">02 / Selected ventures</div><h2>What I’ve<br/>helped <em>build.</em></h2>
+    <div className="label">03 / Selected ventures</div><h2>What I’ve<br/>helped <em>build.</em></h2>
     {ventures.map(v=><article key={v.name}>
       <div className={'venture-art '+v.icon}><Mark icon={v.icon}/></div>
       <div className="identity">
