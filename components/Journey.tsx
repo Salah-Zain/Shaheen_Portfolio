@@ -44,7 +44,7 @@ export default function Journey() {
 
   return <section className="wrap section columns" id="journey">
     <div className="sticky">
-      <div className="label">05 &nbsp; / &nbsp; Journey</div>
+      <div className="label">04 &nbsp; / &nbsp; Journey</div>
       <h2>How I<br/><em>got here.</em></h2>
       <div className="journey-period" aria-hidden="true">
         <div className="year-window">

@@ -39,13 +39,6 @@ export const roles = [
   { title: 'Builder', sub: 'first, always', dark: true, text: 'I started as a full stack developer. I shipped a palliative care app people rely on, and led Neuraq Technologies. Small scope. Never small quality.' },
 ];
 
-export const numbers = [
-  { value: 1000, suffix: '+', label: 'Business owners at the ZLAQA AI beta launch' },
-  { value: 98, suffix: 'K+', label: 'Views after The Malabar Gathering' },
-  { value: 85, suffix: '+', label: 'People at Mindi Thudangam, Chapter 1' },
-  { value: 7, suffix: '', label: 'Speech therapists in that room' },
-];
-
 export const journey = [
   { when: '2024', title: 'Learning to ship', text: 'Developer at Astrobyte Academy, then a Python full stack intern at Inmakes Infotech.' },
   { when: '2024', title: 'The first real proof', text: 'A palliative care app for Makkaraparamba Palliative Clinic. "My first real proof to myself that I could take an idea and actually ship it."', key: true },
@@ -68,15 +61,6 @@ export const ventures = [
   { name: 'Neuraq Technologies', role: 'Where I learned to lead', url: 'https://www.linkedin.com/in/shaheenkp/', link: 'See on LinkedIn', icon: 'code',
     text: 'Web, mobile and AI software for healthcare, education and social impact.' },
 ] as const;
-
-export const quotes = [
-  { text: "That patience shouldn't be rare. It should be the default.", note: 'On why I build' },
-  { text: "A pivot isn't failure.", note: 'On changing direction' },
-  { text: 'Small scope. Never small quality.', note: 'On building' },
-  { text: 'A lot of founders in Kerala assume you need to leave to build something that counts. Moments like this quietly prove otherwise.', note: 'On building from home' },
-  { text: "We didn't win. We still came back with more than we went in with.", note: 'After the Startup World Cup' },
-  { text: "They don't ask you why you're doing something difficult. They ask what you need.", note: 'On the people around me' },
-];
 
 export type PortfolioPhoto = { label: string; photo: string; detail?: string };
 

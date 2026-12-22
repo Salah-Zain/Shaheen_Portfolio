@@ -16,7 +16,7 @@ export default function Credits() {
 
 
   return <section id="credits" className="wrap credits" aria-label="Speaking and recognition">
-    <div className="credit-label">05 / Journey</div>
+    <div className="credit-label">04 / Journey</div>
     <div role="tablist" aria-label="Highlights" className="credit-tabs">
       {groups.map(({ name, items }, i) =>
         <button key={name} role="tab" id={`credit-tab-${i}`} aria-controls={`credit-panel-${i}`}

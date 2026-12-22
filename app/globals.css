@@ -10,7 +10,7 @@ html {scroll-behavior:smooth}
 .field {position:fixed;inset:0;z-index:-1;background:#f5f5f5;opacity:0;pointer-events:none}
 html:has(dialog[open]) {overflow:hidden}
 ::selection {color:#111;background:#d6d6d6}
-h1,h2,h3,p,ul,ol,blockquote {margin:0}
+h1,h2,h3,p,ul,ol {margin:0}
 a,button {color:inherit;text-decoration:none;transition:color .22s,background .22s,border-color .22s}
 button {font:inherit;cursor:pointer;border:none;background:none;padding:0}
 ul,ol {padding:0;list-style:none}
@@ -118,10 +118,7 @@ em {font-style:normal;color:inherit}
 .columns,article {display:grid;grid-template-columns:40% 1fr;gap:7%}
 .prose {font-size:clamp(20px,2vw,30px);line-height:1.38;letter-spacing:-.025em}
 .prose p+p {margin-top:1.15em}
-.nums,.grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:50px}
-.nums div {border-top:1px solid var(--line);padding-top:26px}
-.nums b {display:block;font:600 clamp(44px,5.6vw,94px)/1 var(--display);letter-spacing:-.06em;color:var(--accent)}
-.nums span {display:block;font-size:15px;color:var(--gray);max-width:25ch;margin-top:16px}
+.grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:50px}
 .sticky {position:sticky;top:80px;align-self:start}
 #journey {border-top:1px solid var(--line);grid-template-columns:46% 1fr;gap:6%}
 #journey .sticky {top:14svh}
@@ -149,18 +146,13 @@ article:last-child {padding-bottom:0}
 article h3 {font-size:clamp(30px,3.4vw,54px);margin-block:12px}
 article small {font-size:15px}
 article a {margin-top:22px}
-.quotes {text-align:center}
-.quotes blockquote {animation:rise .5s both}
 @supports (animation-timeline:view()){
   .timeline::before {content:"";position:absolute;left:-1px;inset-block:0;width:1px;background:var(--accent);transform:scaleY(0);transform-origin:top;animation:trace linear both;animation-timeline:view(46% 54%)}
   @keyframes trace {to{transform:scaleY(1)}}
 }
-.quotes .label,.controls {justify-content:center}
-.quotes .label::before {display:none}
-blockquote {font:450 clamp(36px,4.7vw,78px)/1.1 var(--display);letter-spacing:-.045em;max-width:26ch;margin:36px auto;text-wrap:balance}
-.quotes button,.controls button {min-width:46px;height:46px;border:1px solid var(--line);border-radius:30px;font-size:21px}
-.quotes button:hover,.controls button:hover {border-color:var(--accent)}
-.quotes span {margin:0 20px}
+.controls {justify-content:center}
+.controls button {min-width:46px;height:46px;border:1px solid var(--line);border-radius:30px;font-size:21px}
+.controls button:hover {border-color:var(--accent)}
 .grid {row-gap:36px}
 .grid button {text-align:left;align-self:start;font-size:15px;position:relative;padding-right:0}
 .grid .caption {display:flex;gap:6px;justify-content:space-between}
@@ -210,9 +202,8 @@ dialog img {object-fit:contain!important}
     .year-window {font-size:46px}
     #journey .sticky {padding:6px 0}
   }
-  .nums {grid-template-columns:1fr 1fr}
-  .nums,.grid {gap:24px 14px;margin-top:32px}
-  .nums span,.grid button {font-size:14px}
+  .grid {gap:24px 14px;margin-top:32px}
+  .grid button {font-size:14px}
   .foot {flex-direction:column;padding-inline:6%}
 }
 .section-track {position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:5;display:grid}
@@ -257,7 +248,7 @@ article:is(:hover,:focus-within) h3 {transform:translateX(6px)}
 .social a {transition:padding-left .3s,color .3s}
 .social a:hover {padding-left:8px}
 @supports (animation-timeline:view()){
-  .prose p,.social li,.nums>div,.credits li,.roles>div,.identity {
+  .prose p,.social li,.credits li,.roles>div,.identity {
     animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 90%;
   }
   @keyframes arrive {from{opacity:.32;transform:translateY(32px)}to{opacity:1;transform:none}}
