@@ -26,6 +26,7 @@ export default function Page() {
       <Journey />
 
       <Credits />
+      <Gallery people />
       <Quotes />
       <Gallery />
       <Connect />

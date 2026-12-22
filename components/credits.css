@@ -57,9 +57,8 @@
 .credit-row small {font:400 .58em monospace;letter-spacing:0;color:var(--gray)}
 .credit-row svg {width:.85em;justify-self:end;transition:transform .25s}
 .credit-preview {display:none}
-.credit-photo,.credit-art {display:block;width:100%}
-.credit-photo {background:url('/stage.webp') 78% center/cover;aspect-ratio:1.48}
-.credit-art {background:url('/moments.webp') no-repeat;background-size:400% 200%;aspect-ratio:1}
+.credit-preview img {display:block;width:100%;aspect-ratio:1.5;object-fit:cover}
+.credit-detail img {display:block;width:100%;max-height:62svh;object-fit:contain}
 .credit-detail h3 {margin:20px 0;font-size:clamp(24px,3vw,36px)}
 .credit-detail button {min-height:44px;padding:0 24px;border-radius:40px;border:1px solid var(--line)}
 .credit-detail button:hover,.credit-row:focus-visible {color:var(--signal)}
@@ -82,7 +81,6 @@
     border-radius:5px;
     overflow:hidden;
   }
-  .credit-preview:has(.credit-art) {width:26%;right:15%}
   .credits li:nth-child(-n+2) .credit-preview {top:155%}
   .credits li:nth-last-child(-n+2) .credit-preview {top:-55%}
   .credit-row:is(:hover,:focus-visible) .credit-preview {

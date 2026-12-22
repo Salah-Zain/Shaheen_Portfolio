@@ -1,1 +1,1 @@
-The hero uses founder.webp as an AI-generated placeholder. Replace it by setting person.portrait.photo in lib/content.ts to '/photos/your-portrait.webp'. Use a centered 4:5 portrait on black for the particle reveal. Replace illustrations by setting photo on the corresponding gallery entries.
+See [the image inventory](../../IMAGES.md) for filenames, dimensions and photo assignments. Captions and paths are in lib/content.ts.
