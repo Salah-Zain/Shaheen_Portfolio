@@ -1,0 +1,96 @@
+.credits {
+  padding-block:clamp(36px,4vw,68px);
+  scroll-margin-top:2vh;
+}
+.credit-label {
+  display:flex;
+  align-items:center;
+  gap:1em;
+  font:500 clamp(11px,1.1vw,17px) monospace;
+  text-transform:uppercase;
+  letter-spacing:.22em;
+}
+.credit-label::before {
+  content:"";
+  background:var(--signal);
+  width:.66em;
+  aspect-ratio:1;
+  border-radius:50%;
+}
+.credit-tabs {
+  display:flex;
+  gap:3.6vw;
+  margin:clamp(12px,1.6vw,26px) 0 clamp(22px,2.8vw,46px);
+}
+.credit-tabs button {
+  font:700 min(6.5vw,106px)/1.1 var(--display);
+  letter-spacing:-.067em;
+  color:#939393;
+  min-height:44px;
+  white-space:nowrap;
+}
+.credit-tabs button:is(:hover,[aria-selected=true]) {color:var(--ink)}
+.credit-tabs sup {
+  display:inline-block;
+  vertical-align:top;
+  margin:.32em 0 0 .24em;
+  font-size:max(.31em,11px);
+  letter-spacing:-.04em;
+  color:var(--signal);
+}
+.credits ol {border-top:1px solid var(--line)}
+.credits li {border-bottom:1px solid var(--line);position:relative}
+.credits li:is(:hover,:focus-within) {z-index:1}
+.credit-row {
+  display:grid;
+  grid-template-columns:6.5% 48% 1fr;
+  align-items:center;
+  position:relative;
+  width:100%;
+  padding:.42em .1em;
+  min-height:1.94em;
+  text-align:left;
+  color:var(--accent);
+  font:650 clamp(20px,2.48vw,41px)/1.14 var(--display);
+  letter-spacing:-.045em;
+}
+.credit-row small {font:400 .58em monospace;letter-spacing:0;color:var(--gray)}
+.credit-row svg {width:.85em;justify-self:end;transition:transform .25s}
+.credit-preview {display:none}
+.credit-photo,.credit-art {display:block;width:100%}
+.credit-photo {background:url('/stage.webp') 78% center/cover;aspect-ratio:1.48}
+.credit-art {background:url('/moments.webp') no-repeat;background-size:400% 200%;aspect-ratio:1}
+.credit-detail h3 {margin:20px 0;font-size:clamp(24px,3vw,36px)}
+.credit-detail button {min-height:44px;padding:0 24px;border-radius:40px;border:1px solid var(--line)}
+.credit-detail button:hover,.credit-row:focus-visible {color:var(--signal)}
+@media (hover:hover) and (pointer:fine) {
+  .credit-row:hover {color:var(--signal)}
+  .credit-row:is(:hover,:focus-visible) svg {transform:translate(2px,-2px)}
+}
+@media (min-width:761px) and (hover:hover) and (pointer:fine) {
+  .credit-preview {
+    display:block;
+    position:absolute;
+    right:10%;
+    width:36%;
+    top:50%;
+    pointer-events:none;
+    opacity:0;
+    transform:translateY(-50%) scale(.94);
+    transition:opacity .16s,transform .3s;
+    box-shadow:0 14px 30px #0007;
+    border-radius:5px;
+    overflow:hidden;
+  }
+  .credit-preview:has(.credit-art) {width:26%;right:15%}
+  .credits li:nth-child(-n+2) .credit-preview {top:155%}
+  .credits li:nth-last-child(-n+2) .credit-preview {top:-55%}
+  .credit-row:is(:hover,:focus-visible) .credit-preview {
+    opacity:1;
+    transform:translateY(-50%) rotate(4deg);
+  }
+}
+@media (max-width:760px), (hover:none), (pointer:coarse) {
+  .credit-row {grid-template-columns:10% 1fr 10%;min-height:60px;padding:.7em 0}
+  .credit-tabs button {font-size:min(7vw,65px)}
+}
