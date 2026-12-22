@@ -45,7 +45,9 @@ export default function Credits() {
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <path d="M4 20 20 4M5 4h15v15"/>
               </svg>
-              <span className="credit-preview" aria-hidden="true"><img src={item.photo} loading="lazy" alt="" /></span>
+              <span className="credit-preview" data-full={item.fullPreview} aria-hidden="true">
+                <img src={item.photo} loading="lazy" alt="" />
+              </span>
             </button>
           </li>)}</ol>
       </div>)}

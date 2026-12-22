@@ -62,7 +62,7 @@ export const ventures = [
     text: 'Web, mobile and AI software for healthcare, education and social impact.' },
 ] as const;
 
-export type PortfolioPhoto = { label: string; photo: string; detail?: string };
+export type PortfolioPhoto = { label: string; photo: string; detail?: string; fullPreview?: boolean };
 
 export const stages: PortfolioPhoto[] = [
   { label: 'IEEE CONVERGE', photo: '/photos/ieee-converge.webp' },
@@ -76,10 +76,10 @@ export const stages: PortfolioPhoto[] = [
 
 export const recognition: PortfolioPhoto[] = [
   { label: 'Recognised by the VC, University of Calicut', photo: '/photos/calicut-vc-recognition.webp' },
-  { label: 'Startup World Cup 2026 Regional Finale', photo: '/photos/startup-world-cup-finalist.webp' },
+  { label: 'Startup World Cup 2026 Regional Finale', photo: '/photos/startup-world-cup-finalist.webp', fullPreview: true },
   { label: 'CAIK Cohort 2', photo: '/photos/caik-cohort-2.webp' },
-  { label: 'Incubated at TBI-IET', photo: '/photos/tbi-iet.webp' },
-  { label: 'IBR Achiever', photo: '/photos/ibr-achiever.webp' },
+  { label: 'Incubated at TBI-IET', photo: '/photos/tbi-iet.webp', fullPreview: true },
+  { label: 'IBR Achiever', photo: '/photos/ibr-achiever.webp', fullPreview: true },
   { label: 'IIT Madras programme', photo: '/photos/iit-madras.webp' },
 ];
 

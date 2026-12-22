@@ -57,7 +57,8 @@
 .credit-row small {font:400 .58em monospace;letter-spacing:0;color:var(--gray)}
 .credit-row svg {width:.85em;justify-self:end;transition:transform .25s}
 .credit-preview {display:none}
-.credit-preview img {
+.credit-preview:not([data-full]) img {display:block;width:100%;aspect-ratio:1.5;object-fit:cover}
+.credit-preview[data-full] img {
   display:block;
   width:auto;
   height:auto;
@@ -87,6 +88,11 @@
     opacity:0;
     transform:translateY(-50%) scale(.94);
     transition:opacity .16s,transform .3s;
+  }
+  .credit-preview:not([data-full]) {
+    box-shadow:0 14px 30px #0007;
+    border-radius:5px;
+    overflow:hidden;
   }
   .credits li:nth-child(-n+2) .credit-preview {top:155%}
   .credits li:nth-last-child(-n+2) .credit-preview {top:-55%}
