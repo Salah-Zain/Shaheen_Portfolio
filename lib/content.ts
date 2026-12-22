@@ -25,12 +25,11 @@ export const person = {
 export const marqueeA = ['Founder', 'Speaker', 'Community builder', 'Builder', 'Kozhikode, Kerala'];
 export const marqueeB = ['Let every voice be heard', 'Zero barriers', 'One voice'];
 
-export const story = [
-  { text: 'Every time I need to shoot even a one minute video, it rarely happens in a single take.' },
-  { text: "That patience shouldn't be rare. It should be the default.", accent: true },
-  { text: "So I build for people who stammer. I'm one of them." },
-  { text: 'A year ago, I had an idea and a lot of uncertainty. Today, I have a team, a real network, and a direction I actually believe in.' },
-];
+export const story = {
+  opening: 'For years, my stammer decided which rooms I walked into.',
+  personal: 'Even a one-minute video can take me several tries. I know how much it means when someone gives me time to finish a sentence.',
+  work: 'I started ZLAQA AI to help people who stammer practise between therapy sessions. I also lead Mindi Thudangam, where we give each other that time to speak.',
+};
 
 export const roles = [
   { title: 'Founder', sub: 'of ZLAQA AI', dark: true, text: 'Founder and Director since July 2025. I lead product, partnerships and fundraising, and a small team that carries the weight with me.' },
