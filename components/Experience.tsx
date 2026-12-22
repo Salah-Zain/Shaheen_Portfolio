@@ -13,23 +13,33 @@ export default function Experience() {
     const story = document.getElementById('story')!;
     const ventures = document.getElementById('ventures')!;
     let start = 0, end = 0, height = 0, pending = 0;
-    let last = -1, previousTime = 0;
+    let last = -1, previousTime = 0, day = false;
     const update = (time: number) => {
       pending = 0;
-      const middle = scrollY + height * .55;
+      const middle = scrollY + height * .5;
       const distance = Math.min(middle - start, end - middle);
-      // Ease into both ends of the fade and smooth wheel steps without delaying the scroll.
-      const progress = Math.min(1, Math.max(0, distance / (height * .8) + .5));
-      const target = progress * progress * (3 - 2 * progress);
-      if (last === target) return;
-      const dt = Math.min(32, time - previousTime);
+      // Begin just before the boundary enters the screen. Keep the middle of
+      // the fade nearly linear so it doesn't rush through the grey tones.
+      const range = Math.min(height * 1.35, end - start);
+      const progress = Math.min(1, Math.max(0, distance / range + .5));
+      const target = progress - Math.sin(2 * Math.PI * progress) * .35 / (2 * Math.PI);
+      if (last === target) {
+        previousTime = 0;
+        return;
+      }
+      // Smooth opacity only. Wheel steps and anchor jumps never move the page
+      // programmatically, including when reduced motion is enabled.
+      const dt = previousTime ? Math.min(40, time - previousTime) : 16;
       previousTime = time;
-      const smooth = enabled && last >= 0 && Math.abs(target - last) > .002;
-      const amount = smooth ? target + (last - target) * Math.exp(-dt / 85) : target;
+      const smooth = last >= 0 && Math.abs(target - last) > .002;
+      const amount = smooth ? target + (last - target) * Math.exp(-dt / 190) : target;
       if (smooth) schedule();
+      else previousTime = 0;
       last = amount;
       layer.style.opacity = String(amount);
-      root.classList.toggle('day', amount >= .45);
+      // Avoid toggling text back and forth on tiny scroll reversals.
+      day = amount >= (day ? .44 : .46);
+      root.classList.toggle('day', day);
       root.classList.toggle('crossing', amount > .18 && amount < .78);
     };
     const schedule = () => { if (!pending) pending = requestAnimationFrame(update); };
@@ -54,7 +64,7 @@ export default function Experience() {
       cancelAnimationFrame(pending);
       root.classList.remove('day','crossing');
     };
-  }, [enabled]);
+  }, []);
 
   useEffect(() => {
     if (!enabled || !matchMedia('(pointer:fine) and (hover:hover)').matches) return;
