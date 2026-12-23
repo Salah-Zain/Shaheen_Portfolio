@@ -88,9 +88,9 @@ export const recognition: PortfolioPhoto[] = [
 export const wellWishers: PortfolioPhoto[] = [
   { label: 'Rashid K.A.', photo: '/photos/rashid-ka.webp', detail: 'Rashid Abdul Khadar Kandathil, Director of Ajmi Flour Mills (India) Pvt. Ltd. (Ajmi Foods)' },
   { label: 'Karadan Sulaiman', photo: '/photos/karadan-sulaiman.webp', detail: 'Chairman and Managing Director of Karadan Lands, real estate entrepreneur and philanthropist from Kerala' },
-  { label: 'Gopinath Muthukad', photo: '/photos/gopinath-muthukad.webp' },
-  { label: 'Joseph Annamkutty Jose', photo: '/photos/joseph-annamkutty-jose.webp' },
-  { label: 'Riyas Hakkim', photo: '/photos/riyas-hakkim.webp' },
+  { label: 'Gopinath Muthukad', photo: '/photos/gopinath-muthukad.webp', detail: 'Magician and founder of Different Art Centre, where children with disabilities learn and perform the arts' },
+  { label: 'Joseph Annamkutty Jose', photo: '/photos/joseph-annamkutty-jose.webp', detail: 'Author, radio host and motivational speaker who shares personal stories with students and families' },
+  { label: 'Riyas Hakkim', photo: '/photos/riyas-hakkim.webp', detail: 'Founder of E3 Strategic Ventures and executive coach specialising in sales leadership and emotional intelligence' },
 ];
 
 export const gallery: PortfolioPhoto[] = [
