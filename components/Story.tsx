@@ -1,9 +1,10 @@
 import Image from 'next/image';
 import { person, story } from '@/lib/content';
+import { sectionLabel } from '@/lib/sections';
 
 export default function Story() {
   return <section id="story" className="wrap section" aria-labelledby="story-title">
-    <div className="label">02 / About</div>
+    <div className="label">{sectionLabel('story')}</div>
     <div className="story-layout">
       <h2 id="story-title">I stammer.<br/>I also <em>speak.
         <svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">

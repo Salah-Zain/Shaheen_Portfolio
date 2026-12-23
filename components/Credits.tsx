@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { recognition, stages } from '@/lib/content';
+import { sectionLabel } from '@/lib/sections';
 import './credits.css';
 
 const groups = [
@@ -16,7 +17,7 @@ export default function Credits() {
 
 
   return <section id="credits" className="wrap credits" aria-label="Speaking and recognition">
-    <div className="credit-label">04 / Journey</div>
+    <div className="label">{sectionLabel('credits')}</div>
     <div role="tablist" aria-label="Highlights" className="credit-tabs">
       {groups.map(({ name, items }, i) =>
         <button key={name} role="tab" id={`credit-tab-${i}`} aria-controls={`credit-panel-${i}`}

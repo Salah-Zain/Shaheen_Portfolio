@@ -5,16 +5,16 @@ import { sections } from '@/lib/sections';
 
 
 export default function SectionNav() {
-  const [active, setActive] = useState('top');
+  const [active, setActive] = useState(sections[0]);
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const targets = sections.map(([id]) => document.getElementById(id)!);
+    const targets = sections.map(({id}) => document.getElementById(id)!);
     // Update on section boundaries, including when jumping backwards via a link.
     const sync = () => {
       const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-      const current = targets.filter(el => el.getBoundingClientRect().top <= innerHeight * .4);
-      setActive(atEnd ? 'connect' : current.at(-1)?.id ?? 'top');
+      const current = targets.findLastIndex(el => el.getBoundingClientRect().top <= innerHeight * .4);
+      setActive(atEnd ? sections[sections.length - 1] : sections[Math.max(0, current)]);
     };
     let observer: IntersectionObserver;
     const observe = () => {
@@ -37,15 +37,15 @@ export default function SectionNav() {
 
   return <>
     <nav aria-label="Section progress" className="section-track">
-      {sections.map(([id,label])=>
-        <a key={id} href={'#'+id} aria-label={label} aria-current={active===id?'location':undefined}>
+      {sections.map(({id,label})=>
+        <a key={id} href={'#'+id} aria-label={label} aria-current={active.id===id?'location':undefined}>
           <span>{label}</span>
         </a>)}
     </nav>
-    {active!=='top' && <div className="section-tag">({String(sections.findIndex(([id])=>id===active)).padStart(2,'0')}) {sections.find(([id])=>id===active)?.[1]}</div>}
-    <div className="menu-dock" data-home={active==='top'}>
+    {active.id!=='top' && <div className="section-tag">({active.number}) {active.label}</div>}
+    <div className="menu-dock" data-home={active.id==='top'}>
       <a href="#top" aria-label="Return to top">SK.</a>
-      <span>{sections.find(([id]) => id === active)?.[1]}</span>
+      <span>({active.number}) {active.label}</span>
       <button className="float-menu" aria-label="Open section menu"
         aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}>
         <span/><span/>
@@ -55,10 +55,10 @@ export default function SectionNav() {
       onClick={e=>{if(e.target===e.currentTarget) dialog.current?.close();}}>
       <div>
         <div className="index-head"><span>Menu</span><button onClick={()=>dialog.current?.close()}>Close ×</button></div>
-        {sections.map(([id,label],i)=>
-          <a key={id} href={'#'+id} aria-current={active===id?'location':undefined}
+        {sections.map(({id,label,number},i)=>
+          <a key={id} href={'#'+id} aria-current={active.id===id?'location':undefined}
             style={{animationDelay: i*38+'ms'}} onClick={()=>dialog.current?.close()}>
-            <small>0{i}</small>{label}<span aria-hidden="true">↗</span>
+            <small>{number}</small>{label}<span aria-hidden="true">↗</span>
           </a>)}
       </div>
     </dialog>

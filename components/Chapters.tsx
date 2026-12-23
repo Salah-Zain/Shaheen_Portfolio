@@ -13,11 +13,11 @@ export default function Chapters() {
   }} onKeyDown={e=>{
     if(e.key==='Escape'){setOpen(false);toggle.current?.focus();}
   }}>
-    <button ref={toggle} aria-expanded={open} aria-controls="chapter-list" aria-label="Browse six chapters"
-      onClick={()=>setOpen(!open)}>01 / 06 <span className="rail" /></button>
+    <button ref={toggle} aria-expanded={open} aria-controls="chapter-list" aria-label={`Browse ${chapters.length} chapters`}
+      onClick={()=>setOpen(!open)}>{chapters[0].number} / {String(chapters.length).padStart(2, '0')} <span className="rail" /></button>
     <div id="chapter-list" hidden={!open}>
-      {chapters.map(([id,label],i)=><a href={'#'+id} key={id} onClick={()=>setOpen(false)}>
-        <span>0{i+1}</span> {label}
+      {chapters.map(({id,label,number})=><a href={'#'+id} key={id} onClick={()=>setOpen(false)}>
+        <span>{number}</span> {label}
       </a>)}
     </div>
   </div>;

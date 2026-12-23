@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { journey } from '@/lib/content';
+import { sectionLabel } from '@/lib/sections';
 
 const periods = journey.map(({ when }) => when.match(/\d{4}/)?.[0] ?? when);
 const years = Array.from(new Set(periods));
@@ -20,7 +21,7 @@ export default function Journey() {
       observer?.disconnect();
       // A narrow viewport band follows the reading position without a scroll loop.
       const height = document.documentElement.clientHeight;
-      const line = Math.round(height * (innerWidth <= 760 ? .55 : .46));
+      const line = Math.round(innerWidth <= 760 ? Math.min(height * .46, 380) : height * .36);
       observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
           if (entry.target === timeline) {
@@ -44,15 +45,25 @@ export default function Journey() {
 
   return <section className="wrap section columns" id="journey">
     <div className="sticky">
-      <div className="label">04 &nbsp; / &nbsp; Journey</div>
-      <h2>How I<br/><em>got here.</em></h2>
+      <div className="label">{sectionLabel('journey')}</div>
+      <h2>How I<br/><em>got here.
+        <svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M2 17 Q155 -8 298 13"/>
+        </svg>
+      </em></h2>
       <div className="journey-period" aria-hidden="true">
         <div className="year-window">
           <div className="year-reel" style={{transform: 'translateY(-' + yearIndex * 100 + '%)'}}>
             {years.map(year => <span key={year}>{year}</span>)}
           </div>
         </div>
-        <div className="year-caption">{period === 'Next' ? 'Looking ahead' : 'Year ' + String(yearIndex + 1).padStart(2, '0')}</div>
+        <div className="year-caption">
+          <span>Milestone</span>
+          <div className="journey-progress">
+            <div style={{transform: `scaleX(${(active + 1) / journey.length})`}} />
+          </div>
+          <span><b>{String(active + 1).padStart(2, '0')}</b> / {journey.length}</span>
+        </div>
       </div>
     </div>
     <ol className="timeline" ref={list}>

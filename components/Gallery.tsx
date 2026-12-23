@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import Image from 'next/image';
 import { gallery, wellWishers } from '@/lib/content';
+import { sectionLabel } from '@/lib/sections';
 
 export default function Gallery({ people = false }: { people?: boolean }) {
   const items = people ? wellWishers : gallery;
@@ -11,8 +12,9 @@ export default function Gallery({ people = false }: { people?: boolean }) {
   const step = (delta: number) => setIndex(i => (i + delta + items.length) % items.length);
   const current = items[index];
 
-  return <section className="section wrap" id={people ? 'well-wishers' : 'gallery'}>
-    <div className="label">{people ? '01 / Well Wishers' : '05 / Gallery'}</div>
+  const id = people ? 'well-wishers' : 'gallery';
+  return <section className="section wrap" id={id}>
+    <div className="label">{sectionLabel(id)}</div>
     <h2>{people ? <>Well <em>Wishers.</em></> : <>Selected <em>moments.</em></>}</h2>
     <div className="grid">{items.map((item, i) =>
       <button key={item.photo} aria-haspopup="dialog" onClick={() => {

@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import { ventures } from '@/lib/content';
+import { sectionLabel } from '@/lib/sections';
 
 export default function Ventures() {
   return <section id="ventures" className="panel"><div className="wrap section">
-    <div className="label">03 / Selected ventures</div><h2>What I’ve<br/>helped <em>build.</em></h2>
+    <div className="label">{sectionLabel('ventures')}</div>
+    <h2>What I’ve<br/>helped <em>build.</em></h2>
     {ventures.map(v=><article key={v.name}>
       <div className="venture-art">
         <Image src={v.photo} alt={v.alt} fill style={{objectPosition:v.position}}

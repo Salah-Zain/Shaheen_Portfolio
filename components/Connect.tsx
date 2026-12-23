@@ -1,10 +1,11 @@
 import { socials } from '@/lib/content';
+import { sectionLabel } from '@/lib/sections';
 import Icon from './Icon';
 
 export default function Connect() {
   return <section id="connect" className="panel">
     <div className="wrap section">
-      <div className="label">06 &nbsp; / &nbsp; Contact</div>
+      <div className="label">{sectionLabel('connect')}</div>
       <h2>Let every voice <em>be heard.</em></h2>
       <p>Speech therapists, young people who stammer, parents, event hosts, partners and investors. I’d love to hear from you.</p>
       <ul className="social">{socials.map(s=>
