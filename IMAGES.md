@@ -1,12 +1,20 @@
 # Shaheen KP portfolio images
 
-23 WebP files in [public/photos](public/photos/) cover 24 placements. Club FM is shared. Dimensions are width × height in pixels.
+26 WebP files in [public/photos](public/photos/) cover 28 placements. Club FM appears on stage and in the gallery. About uses the gallery photo of The Malabar Gathering. Dimensions are width × height in pixels.
 
 ## Hero (1)
 
 | Subject | File | Dimensions (px) | Size |
 | --- | --- | --- | --- |
 | Shaheen KP | [shaheen-portrait.webp](public/photos/shaheen-portrait.webp) | 1086 × 1448 | 82 KB |
+
+## Selected ventures (3)
+
+| Subject | File | Dimensions (px) | Size |
+| --- | --- | --- | --- |
+| ZLAQA AI | [zlaqa-ai.webp](public/photos/zlaqa-ai.webp) | 1440 × 2160 | 145 KB |
+| Mindi Thudangam | [mindi-thudangam.webp](public/photos/mindi-thudangam.webp) | 1800 × 1200 | 273 KB |
+| Neuraq Technologies | [neuraq.webp](public/photos/neuraq.webp) | 1170 × 932 | 95 KB |
 
 ## On Stage (7)
 

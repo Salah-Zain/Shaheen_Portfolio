@@ -53,11 +53,14 @@ export const journey = [
 ];
 
 export const ventures = [
-  { name: 'ZLAQA AI', role: 'Founder', url: 'https://www.zlaqa.com', link: 'zlaqa.com', icon: 'mic',
+  { name: 'ZLAQA AI', role: 'Founder', url: 'https://www.zlaqa.com', link: 'zlaqa.com',
+    photo: '/photos/zlaqa-ai.webp', alt: 'Shaheen seated in front of a bookshelf', position: '50% 58%',
     text: 'Speech support for people who stammer. Practice between therapy sessions, alongside speech therapists, in English, Hindi, Tamil, Malayalam and Arabic. Its 8 week SPEAKUP programme began in December 2026.' },
-  { name: 'Mindi Thudangam', role: 'Lead', url: 'https://www.instagram.com/sk.shaheenkp/', link: 'Follow the journey', icon: 'people',
+  { name: 'Mindi Thudangam', role: 'Lead', url: 'https://www.instagram.com/sk.shaheenkp/', link: 'Follow the journey',
+    photo: '/photos/mindi-thudangam.webp', alt: 'Community members gathered around the Mindi Thudangam sign', position: 'center',
     text: 'An initiative for people with speech and communication disabilities. Where Malabar learns to listen.' },
-  { name: 'Neuraq Technologies', role: 'Where I learned to lead', url: 'https://www.linkedin.com/in/shaheenkp/', link: 'See on LinkedIn', icon: 'code',
+  { name: 'Neuraq Technologies', role: 'Where I learned to lead', url: 'https://www.linkedin.com/in/shaheenkp/', link: 'See on LinkedIn',
+    photo: '/photos/neuraq.webp', alt: 'Shaheen receiving a framed award at the Promising Kerala Entrepreneurs Awards 2025', position: 'top',
     text: 'Web, mobile and AI software for healthcare, education and social impact.' },
 ] as const;
 

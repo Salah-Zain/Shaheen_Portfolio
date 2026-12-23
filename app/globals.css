@@ -169,7 +169,7 @@ em {font-style:normal;color:inherit}
 .timeline h3 {font-size:clamp(28px,3.1vw,55px);margin-top:12px;letter-spacing:-.05em;color:#999;transition:color .3s}
 .timeline li[aria-current] h3 {color:var(--ink)}
 .timeline span {color:var(--gray);font-size:15px}
-article small,article svg {color:var(--accent)}
+article small {color:var(--accent)}
 .timeline p,article p,#connect p {color:var(--gray);font-size:17px;margin-top:10px;max-width:54ch}
 article {border-top:1px solid var(--line);padding-block:46px}
 article:first-of-type {margin-top:56px}
@@ -263,16 +263,8 @@ dialog img {object-fit:contain!important}
 .index-sheet a:hover,.index-head button:hover {color:var(--accent)}
 /* Venture cover art */
 #ventures article {align-items:center}
-.venture-art {aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;border-radius:4px;background:#202020}
-.venture-art.people {background:#e5e5e5}
-.venture-art.code {background:#303030}
-.venture-art svg {width:100%;color:#ddd;transition:transform .7s cubic-bezier(.2,.75,.22,1)}
-.people svg {color:#222}
-.code svg {color:#fff}
-article:is(:hover,:focus-within) .people svg {transform:rotate(32deg) scale(1.14)}
-article:is(:hover,:focus-within) .mic path {transform-origin:center;animation:pulse-bar .7s ease-in-out alternate 4}
-@keyframes pulse-bar {from{transform:scaleY(.55)}to{transform:scaleY(1.28)}}
-article:is(:hover,:focus-within) .code svg {transform:scale(1.15) rotate(-12deg)}
+.venture-art {position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;border-radius:4px;background:#202020}
+.venture-art img {object-fit:cover}
 .identity h3 {transition:transform .35s}
 article:is(:hover,:focus-within) h3 {transform:translateX(6px)}
 #ventures .identity small {font-weight:550;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
